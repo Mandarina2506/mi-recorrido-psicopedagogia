@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8eee9">
+  <meta name="description" content="Organizá tu carrera de Licenciatura en Psicopedagogía: materias, progreso, apuntes y materiales de estudio.">
+  <title>Mi recorrido | Psicopedagogía</title>
+  <link rel="icon" href="assets/portada.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio">
+        <span class="brand-mark" aria-hidden="true">✿</span>
+        <span><strong>Mi recorrido</strong><small>Licenciatura en Psicopedagogía</small></span>
+      </a>
+      <div class="top-actions">
+        <button class="button button-quiet" id="backup-export" type="button" title="Guardar una copia de seguridad">
+          <span aria-hidden="true">↧</span><span class="button-text">Exportar copia</span>
+        </button>
+        <label class="button button-quiet file-button" for="backup-import">
+          <span aria-hidden="true">↥</span><span class="button-text">Importar copia</span>
+        </label>
+        <input id="backup-import" class="visually-hidden" type="file" accept="application/json,.json">
+      </div>
+    </header>
+
+    <main id="inicio">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-shade"></div>
+        <div class="hero-copy">
+          <p class="eyebrow">UN PASO A LA VEZ · UN APRENDIZAJE A LA VEZ</p>
+          <h1 id="hero-title">Tu camino en<br><em>Psicopedagogía</em></h1>
+          <p class="hero-description">Un espacio para organizar tus materias, reunir tus apuntes y seguir cada avance de tu formación.</p>
+          <a class="hero-link" href="#plan">Explorar mi plan <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-stamp" aria-hidden="true"><span>crecer</span><b>✿</b><span>aprender</span></div>
+      </section>
+
+      <section class="overview" aria-label="Resumen de progreso">
+        <div class="overview-intro">
+          <p class="eyebrow eyebrow-dark">TU RECORRIDO ACADÉMICO</p>
+          <h2>Cada materia cuenta.</h2>
+          <p>Tu progreso se actualiza a medida que marcás las materias como aprobadas.</p>
+        </div>
+        <div class="progress-card">
+          <div class="progress-ring" id="progress-ring" style="--progress: 0deg">
+            <div class="progress-ring-inner"><strong id="overall-percent">0%</strong><span>avance total</span></div>
+          </div>
+          <div class="progress-details">
+            <div><strong id="total-subjects">0</strong><span>Materias cargadas</span></div>
+            <div><strong id="approved-subjects">0</strong><span>Aprobadas</span></div>
+            <div><strong id="active-subjects">0</strong><span>En curso</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="plan-section" id="plan">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow eyebrow-dark">ORGANIZACIÓN DE LA CARRERA</p>
+            <h2>Mi plan de estudios</h2>
+            <p class="section-subtitle">Ordená las materias por año y guardá todo lo que necesitás para estudiarlas.</p>
+          </div>
+          <div class="heading-actions">
+            <label class="search-box" for="subject-search"><span aria-hidden="true">⌕</span><input id="subject-search" type="search" placeholder="Buscar materia..." autocomplete="off"></label>
+            <button class="button button-primary" id="add-year" type="button"><span aria-hidden="true">＋</span> Agregar año</button>
+          </div>
+        </div>
+        <div id="years-container" class="years-container"></div>
+        <div class="empty-plan" id="empty-plan" hidden>
+          <div class="empty-flower" aria-hidden="true">✿</div>
+          <h3>Tu plan empieza acá</h3>
+          <p>Agregá los años de tu carrera y después incorporá las materias de cada uno. Así evitamos cargar un plan de estudios que quizá no corresponde a tu facultad.</p>
+          <button class="button button-primary" type="button" data-action="add-first-year">＋ Crear primer año</button>
+        </div>
+        <p class="no-results" id="no-results" hidden>No encontramos materias con esa búsqueda.</p>
+      </section>
+
+      <section class="study-note">
+        <div class="note-flower" aria-hidden="true">✿</div>
+        <div><p class="eyebrow eyebrow-dark">UN RECORDATORIO</p><h2>Aprender también es un proceso.</h2><p>No hace falta tener todo resuelto hoy. Registrá lo que estudiás, cuidá tus tiempos y reconocé cada pequeño avance.</p></div>
+      </section>
+    </main>
+
+    <footer class="footer"><span>Mi recorrido · Psicopedagogía</span><span>Hecho para acompañar tu aprendizaje <b>✿</b></span></footer>
+  </div>
+
+  <div id="modal-root" class="modal-root" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
