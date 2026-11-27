@@ -3,19 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f2e6cd">
+  <meta name="theme-color" content="#a9cf95">
   <meta name="description" content="Organizá tu carrera de Licenciatura en Psicopedagogía: materias, progreso, apuntes y materiales de estudio.">
   <title>Mi recorrido | Psicopedagogía</title>
   <link rel="icon" href="assets/arbol-art-nouveau.jpg" type="image/jpeg">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="fairycore.css">
+  <script src="fairy-effects.js" defer></script>
   <script src="app.js" defer></script>
 </head>
-<body>
+<body class="fairycore">
+  <svg class="garden-wallpaper" aria-hidden="true">
+    <defs>
+      <g id="garden-flower"><circle cy="-9" r="7" fill="#fde3ee"/><circle cx="9" cy="-3" r="7" fill="#fde3ee"/><circle cx="6" cy="8" r="7" fill="#fde3ee"/><circle cx="-6" cy="8" r="7" fill="#fde3ee"/><circle cx="-9" cy="-3" r="7" fill="#fde3ee"/><circle r="4" fill="#f7a8c8"/></g>
+      <g id="garden-leaf" stroke="#4f8a55" stroke-width="1.5" stroke-linecap="round"><path d="M0 0C7-10 20-9 27 0C20 9 7 10 0 0Z" fill="#c8efd9"/><path d="M2 0H23" fill="none"/></g>
+      <g id="garden-berry"><path d="M0-11C13-13 17-2 0 15C-17-2-13-13 0-11Z" fill="#e0568d" stroke="#9b365b" stroke-width="1.3"/><path d="M-8-11L-3-17L0-11L4-18L6-10L12-12L7-5L0-8L-7-4L-12-9Z" fill="#6c9b58" stroke="#4f7848" stroke-width="1"/><g fill="#ffe9a9"><circle cx="-5" cy="-5" r="1.2"/><circle cx="5" cy="-4" r="1.2"/><circle cy="2" r="1.2"/><circle cx="-4" cy="6" r="1.1"/><circle cx="4" cy="7" r="1.1"/></g></g>
+      <path id="garden-star" d="M0-12L3-3L12 0L3 3L0 12L-3 3L-12 0L-3-3Z" fill="#fff3b0" stroke="#d8b86b" stroke-width="1"/>
+      <pattern id="garden-repeat" width="260" height="240" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="#edf7e8" stroke-width="3" stroke-linecap="round" opacity=".82"><path d="M22 58C38 24 82 39 70 69C61 91 32 82 42 61C47 50 62 55 57 66"/><path d="M144 188C162 151 210 168 194 201C183 224 148 212 158 191C164 181 180 188 176 198"/><path d="M125 23C145 7 174 24 158 43"/></g>
+        <use href="#garden-flower" transform="translate(153 58) scale(.72)"/><use href="#garden-flower" transform="translate(42 164) scale(.62)"/><use href="#garden-flower" transform="translate(225 136) scale(.48)"/>
+        <use href="#garden-leaf" transform="translate(14 104) rotate(-25) scale(.78)"/><use href="#garden-leaf" transform="translate(187 226) rotate(155) scale(.7)"/>
+        <use href="#garden-berry" transform="translate(215 38) scale(.58)"/><use href="#garden-berry" transform="translate(93 211) scale(.48)"/>
+        <use href="#garden-star" transform="translate(104 109) scale(.58)"/><use href="#garden-star" transform="translate(235 205) scale(.38)"/><use href="#garden-star" transform="translate(29 22) scale(.4)"/>
+        <circle cx="18" cy="218" r="2" fill="#fff"/><circle cx="116" cy="32" r="2" fill="#fff"/><circle cx="248" cy="87" r="2" fill="#fff"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#garden-repeat)"/>
+  </svg>
+  <div id="fairy-effects" aria-hidden="true"></div>
+  <div class="hidden-fairy" id="hidden-fairy">
+    <button type="button" aria-label="Encontraste una hadita" title="Encontraste una hadita">
+      <svg viewBox="0 0 48 54" aria-hidden="true"><ellipse cx="13" cy="20" rx="11" ry="7" transform="rotate(-30 13 20)" fill="#cfe6f7" stroke="#fff" stroke-width="2"/><ellipse cx="35" cy="20" rx="11" ry="7" transform="rotate(30 35 20)" fill="#c8efd9" stroke="#fff" stroke-width="2"/><circle cx="24" cy="17" r="7" fill="#ffe7d4" stroke="#b98a75" stroke-width="1.2"/><path d="M16 29Q24 24 32 29L36 49H12Z" fill="#f7a8c8" stroke="#fff" stroke-width="2"/><path d="M19 12Q20 4 29 8Q34 10 32 17Q27 9 19 12Z" fill="#9a5b40"/><path d="M39 4L41 10L47 12L41 14L39 20L37 14L31 12L37 10Z" fill="#fff3b0"/></svg>
+    </button>
+    <span>¡Encontraste una hadita!</span>
+  </div>
   <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="#inicio" aria-label="Ir al inicio">
         <span class="brand-mark" aria-hidden="true">✿</span>
-        <span><strong>Mi recorrido</strong><small>Licenciatura en Psicopedagogía</small></span>
+        <span><strong>Mi espacio</strong><small>Licenciatura en Psicopedagogía</small></span>
       </a>
       <div class="top-actions">
         <button class="button button-quiet" id="backup-export" type="button" title="Guardar una copia de seguridad">
@@ -38,7 +64,8 @@
           <p class="hero-description">Un espacio personal para cultivar conocimientos, organizar tus materias y acompañar cada etapa de tu formación en Psicopedagogía.</p>
           <a class="hero-link" href="#plan">Explorar mi plan <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="hero-stamp" aria-hidden="true"><span>studium</span><b>❦</b><span>et cresco</span></div>
+        <div class="hero-stamp" aria-hidden="true"><span>grow</span><b>✿</b><span>with care</span></div>
+        <div class="hero-character" aria-hidden="true"><img src="assets/hada.webp" alt=""></div>
       </section>
 
       <section class="overview" aria-label="Resumen de progreso">

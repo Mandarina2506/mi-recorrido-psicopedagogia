@@ -57,7 +57,9 @@ La aplicación comienza sin materias precargadas porque el plan oficial cambia s
 psicopedagogia-app/
 ├── index.html
 ├── styles.css
+├── fairycore.css
 ├── app.js
+├── fairy-effects.js
 ├── README.md
 ├── INICIAR.bat
 ├── .nojekyll
@@ -65,9 +67,14 @@ psicopedagogia-app/
     ├── portada.jpg
     ├── arbol-art-nouveau.jpg
     ├── rosas-borgona.jpg
-    └── enredadera-art-nouveau.jpg
+    ├── enredadera-art-nouveau.jpg
+    └── hada.webp
 ```
 
-## Identidad visual Art Nouveau (actualización 1.1)
+## Identidad visual Fairycore + Cottagecore + Kawaii (actualización 1.2)
 
-La interfaz utiliza una estética inspirada en las referencias botánicas y ornamentales: papel marfil envejecido, filetes dorados, tipografía serif, verde musgo y acentos borgoña. Las ilustraciones de árbol, rosas y enredadera se encuentran dentro de `assets/` y se usan como parte de la composición visual.
+La interfaz combina el marco botánico Art Nouveau de la versión anterior con una estética de diario scrapbook: fondo verde pasto suave, motivos repetidos de flores, remolinos, frutillas y estrellas; tarjetas claras con borde rosa y costura punteada; botones redondeados; y detalles en rosa, menta y celeste pastel.
+
+Las tipografías son Dancing Script para títulos, Fredoka para subtítulos y Nunito para el texto de lectura. Se agregaron pétalos que caen, destellos animados y una hadita interactiva que aparece en una posición distinta al cargar la página. Las animaciones se desactivan cuando el dispositivo tiene activada la preferencia de movimiento reducido.
+
+Los recursos gráficos están en `assets/`: árbol, rosas, enredadera y la ilustración tipo sticker utilizada en la portada. El diseño nuevo está en `fairycore.css` y los efectos decorativos en `fairy-effects.js`; se pueden modificar sin tocar la lógica principal de `app.js`.
