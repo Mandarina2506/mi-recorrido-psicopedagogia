@@ -62,5 +62,12 @@ psicopedagogia-app/
 ├── INICIAR.bat
 ├── .nojekyll
 └── assets/
-    └── portada.jpg
+    ├── portada.jpg
+    ├── arbol-art-nouveau.jpg
+    ├── rosas-borgona.jpg
+    └── enredadera-art-nouveau.jpg
 ```
+
+## Identidad visual Art Nouveau (actualización 1.1)
+
+La interfaz utiliza una estética inspirada en las referencias botánicas y ornamentales: papel marfil envejecido, filetes dorados, tipografía serif, verde musgo y acentos borgoña. Las ilustraciones de árbol, rosas y enredadera se encuentran dentro de `assets/` y se usan como parte de la composición visual.
